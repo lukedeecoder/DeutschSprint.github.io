@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschSprint — Learn German by Doing</title>
+<meta name="description" content="Build your German with vocabulary, quizzes, grammar, listening, reading, typing and conversation practice. Free German learning tools in one place.">
+<meta name="theme-color" content="#0d1220">
+<style>
+:root{
+ --bg:#0d1220;--panel:#151d2e;--panel2:#1d2940;--panel3:#263550;
+ --text:#f4f6fc;--muted:#a4b0c5;--line:#2c3a54;--accent:#8b7cff;
+ --accent2:#b0a5ff;--good:#55d6a0;--bad:#ff7c8a;--gold:#ffd36b;
+ --shadow:0 12px 32px rgba(0,0,0,.18)
+}
+body.light{
+ --bg:#f2f4fb;--panel:#fff;--panel2:#f0f2fa;--panel3:#e5e9f5;
+ --text:#20283b;--muted:#66728a;--line:#dce2ef;--accent:#6655dc;
+ --accent2:#5141c5;--good:#14865d;--bad:#c83d53;--gold:#986600;
+ --shadow:0 12px 32px rgba(37,48,78,.08)
+}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--panel);color:var(--text);padding:10px 14px;border-radius:8px;z-index:20}
+.skip-link:focus{left:8px}
+.hidden{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.8px;padding:5px 10px 24px}
+.brand span{color:var(--accent2)}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;font-weight:700;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:800;padding:15px 11px 6px}
+.nav{width:100%;display:flex;gap:12px;align-items:center;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:11px;text-align:left;margin:2px 0;font-weight:650}
+.nav:hover,.nav.active{background:var(--panel2);color:var(--text)}
+.nav.active{box-shadow:inset 3px 0 var(--accent)}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:12px 8px;color:var(--muted);font-size:11px}
+.main{width:min(1180px,100%);padding:30px 34px 60px;margin:0 auto}
+.page{display:none;animation:appear .18s ease}.page.active{display:block}
+@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-1px;margin:5px 0 8px}
+h2{font-size:20px;letter-spacing:-.3px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 7px}
+p{margin:7px 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:17px 0}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.card.soft{background:var(--panel2);box-shadow:none}
+.stat{font-size:29px;font-weight:850;letter-spacing:-1px;margin:7px 0 1px}
+.stat-label{font-size:12px;color:var(--muted);font-weight:650}
+.btn{border:0;border-radius:10px;background:var(--accent);color:#fff;padding:10px 15px;font-weight:750;transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:5px 9px;border-radius:99px;font-size:11px;font-weight:750}
+.pill.good{color:var(--good)}.pill.gold{color:var(--gold)}
+.progress{height:9px;border-radius:20px;background:var(--panel3);overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--good));border-radius:20px;transition:width .25s}
+.tile{padding:17px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);height:100%}
+.tile-icon{font-size:24px;margin-bottom:9px}
+.tile p{font-size:13px;color:var(--muted);min-height:39px}
+.section-head{margin:25px 0 12px}
+.list{display:grid;gap:9px}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+input,select,textarea{width:100%;padding:11px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{display:block;font-size:12px;color:var(--muted);font-weight:750;margin:10px 0 5px}
+.choice{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 14px;margin:8px 0}
+.choice:hover{border-color:var(--accent)}
+.choice.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel2))}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel2))}
+.feedback{padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;margin:12px 0}
+.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}
+.word{font-size:clamp(34px,6vw,52px);font-weight:850;letter-spacing:-1.5px;margin:15px 0}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:120px;margin:12px 0}
+.bubble{max-width:85%;padding:12px 14px;border-radius:14px;background:var(--panel2);white-space:pre-wrap}
+.bubble.me{align-self:flex-end;background:var(--accent);color:#fff}
+.bubble.them{align-self:flex-start}
+.bubble .translation{display:block;font-size:12px;opacity:.75;margin-top:5px}
+.kbd{border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:11px;color:var(--muted)}
+.bar-chart{height:130px;display:flex;align-items:end;gap:8px;padding-top:12px}
+.bar{flex:1;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:3px;position:relative}
+.bar span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.badge-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:13px}
+.badge-card.locked{opacity:.42;filter:grayscale(1)}
+.badge-card b{display:block;font-size:13px;margin:4px 0}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+
+.toast{position:fixed;right:20px;bottom:20px;background:var(--panel3);border:1px solid var(--line);padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:10;display:none}
+footer{color:var(--muted);font-size:11px;margin-top:35px}
+@media(max-width:850px){
+ .sidebar{width:205px}.main{padding:23px 20px}
+ .span-3,.span-4{grid-column:span 6}
+}
+@media(max-width:650px){
+ .app{display:block}.sidebar{width:100%;padding:10px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{display:none}.nav-label,.sidebar-bottom{display:none}
+ .nav-wrap{display:flex;overflow-x:auto;gap:4px}.nav{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px}
+ .main{padding:20px 14px 45px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+ .topbar{align-items:flex-start}.bubble{max-width:95%}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to learning activities</a>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">Deutsch<span>Sprint</span><small>GERMAN LEARNING STUDIO</small></div>
+ <div class="nav-wrap">
+  <div class="nav-label">LEARN</div>
+  <button class="nav active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button class="nav" data-page="vocabulary"><span class="ico">▤</span>Vocabulary</button>
+  <button class="nav" data-page="practice"><span class="ico">✦</span>Practice</button>
+  <button class="nav" data-page="conversations"><span class="ico">☏</span>Conversations</button>
+  <button class="nav" data-page="grammar"><span class="ico">▧</span>Grammar</button>
+  <button class="nav" data-page="listening"><span class="ico">♫</span>Listening</button>
+  <button class="nav" data-page="reading"><span class="ico">▣</span>Reading</button>
+  <button class="nav" data-page="typing"><span class="ico">⌨</span>Typing</button>
+  <div class="nav-label">YOUR SPACE</div>
+  <button class="nav" data-page="progress"><span class="ico">↗</span>Progress</button>
+  <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </div>
+ <div class="sidebar-bottom">FREE GERMAN PRACTICE · LEARN AT YOUR PACE</div>
+</aside>
+
+<main class="main" id="main-content">
+<section class="page active" id="page-dashboard">
+ <div class="topbar"><div><div class="eyebrow" id="greeting">GUTEN TAG</div><h1>Ready for some German?</h1><p class="muted">A complete German practice studio. Every activity is free. Jeden Tag ein bisschen.</p></div><span class="pill" id="level-pill">A1 LEARNER</span></div>
+ <div class="grid">
+  <div class="card span-3"><div class="stat-label">TOTAL XP</div><div class="stat" id="stat-xp">0</div><span class="pill gold">✦ Experience</span></div>
+  <div class="card span-3"><div class="stat-label">WORDS MASTERED</div><div class="stat" id="stat-words">0</div><span class="pill good">▤ Vocabulary</span></div>
+  <div class="card span-3"><div class="stat-label">ACTIVITIES</div><div class="stat" id="stat-activities">0</div><span class="pill">✓ Completed</span></div>
+  <div class="card span-3"><div class="stat-label">CURRENT STREAK</div><div class="stat" id="stat-streak">0</div><span class="pill gold">Daily learning</span></div>
+ </div>
+ <div class="grid">
+  <div class="card span-7">
+   <div class="between"><div><div class="eyebrow">DAILY TARGET</div><h2>Today's progress</h2></div><span class="pill" id="goal-count">0 / 50 XP</span></div>
+   <div class="progress"><div id="goal-progress"></div></div>
+   <p class="muted small" id="goal-message">Complete a few activities to reach your goal.</p>
+  </div>
+  <div class="card span-5">
+   <div class="eyebrow">QUICK START</div><h2>Pick up where you left off</h2>
+   <p class="muted small">Your next vocabulary review is ready.</p>
+   <button class="btn" onclick="navigate('vocabulary')">Review words →</button>
+  </div>
+ </div>
+ <div class="section-head between"><h2>Explore your learning studio</h2><span class="muted small">Choose an activity</span></div>
+ <div class="grid">
+  <div class="span-4"><div class="tile"><div class="tile-icon">🧠</div><h3>Smart Vocabulary</h3><p>Flashcards that bring back words when they're due for review.</p><button class="btn secondary" onclick="navigate('vocabulary')">Open trainer</button></div></div>
+  <div class="span-4"><div class="tile"><div class="tile-icon">💬</div><h3>Conversation Lab</h3><p>Practice everyday situations with branching dialogue choices.</p><button class="btn secondary" onclick="navigate('conversations')">Start talking</button></div></div>
+  <div class="span-4"><div class="tile"><div class="tile-icon">📖</div><h3>Grammar Academy</h3><p>Understand German structures with bite-sized lessons.</p><button class="btn secondary" onclick="navigate('grammar')">Study grammar</button></div></div>
+  <div class="span-4"><div class="tile"><div class="tile-icon">🎧</div><h3>Listening Room</h3><p>Hear German sentences and test what you understood.</p><button class="btn secondary" onclick="navigate('listening')">Listen</button></div></div>
+  <div class="span-4"><div class="tile"><div class="tile-icon">📚</div><h3>Reading Corner</h3><p>Read short German texts with vocabulary support.</p><button class="btn secondary" onclick="navigate('reading')">Read a story</button></div></div>
+  <div class="span-4"><div class="tile"><div class="tile-icon">⌨️</div><h3>Typing Sprint</h3><p>Build accuracy by typing useful German sentences.</p><button class="btn secondary" onclick="navigate('typing')">Start typing</button></div></div>
+ </div>
+ <div class="grid"><div class="card span-12"><div class="between"><h2>Daily challenge</h2><span class="pill gold">BONUS XP</span></div><p id="daily-challenge">Complete one activity today.</p><button class="btn" onclick="navigate('practice')">Take today's challenge</button></div></div>
+</section>
+
+<section class="page" id="page-vocabulary">
+ <div class="topbar"><div><div class="eyebrow">BUILD YOUR WORD BANK</div><h1>Smart Vocabulary</h1><p class="muted">Review words and remember them for the long term.</p></div><span class="pill" id="due-pill">0 DUE</span></div>
+ <div class="grid">
+  <div class="card span-8">
+   <div class="between"><span class="eyebrow" id="vocab-category">EVERYDAY GERMAN</span><span class="pill" id="vocab-position">CARD 1</span></div>
+   <div class="word" id="vocab-word">die Gelegenheit</div>
+   <div class="muted" id="vocab-pron">dee guh-LAY-gen-hайт</div>
+   <div id="vocab-answer" class="hidden"><h2 id="vocab-meaning"></h2><p id="vocab-example" class="muted"></p></div>
+   <hr><div class="row" id="vocab-actions"><button class="btn" onclick="revealVocab()">Show meaning</button><button class="btn secondary" onclick="shuffleVocab()">Shuffle deck</button></div>
+   <div class="muted small" style="margin-top:12px">Rate how well you remembered it. Difficult words return sooner.</div>
+  </div>
+  <div class="card span-4"><div class="eyebrow">YOUR WORD BANK</div><div class="stat" id="total-vocab">0</div><p class="muted small">Words in this starter deck</p><hr><div class="between"><span class="muted small">Mastered</span><b id="mastered-count">0</b></div><div class="progress"><div id="mastered-bar"></div></div><p class="muted small" id="review-note">Keep reviewing to master words.</p></div>
+ </div>
+ <div class="card"><h2>Browse by topic</h2><div class="row"><button class="btn secondary" onclick="setVocabFilter('all')">All words</button><button class="btn secondary" onclick="setVocabFilter('everyday')">Everyday</button><button class="btn secondary" onclick="setVocabFilter('travel')">Travel</button><button class="btn secondary" onclick="setVocabFilter('school')">School</button><button class="btn secondary" onclick="setVocabFilter('feelings')">Feelings</button></div><p class="muted small" id="filter-note">The deck includes words from all topics.</p></div>
+</section>
+
+<section class="page" id="page-practice">
+ <div class="eyebrow">TEST WHAT YOU KNOW</div><h1>Practice Arena</h1><p class="muted">Short challenges to strengthen your German.</p>
+ <div class="grid">
+  <div class="card span-6"><div class="tile-icon">🎯</div><h2>Mixed Quiz</h2><p class="muted">Vocabulary, grammar, and useful phrases.</p><button class="btn" onclick="startQuiz('mixed')">Start quiz</button></div>
+  <div class="card span-6"><div class="tile-icon">⚡</div><h2>Vocabulary Sprint</h2><p class="muted">A quick round focused on word meanings.</p><button class="btn" onclick="startQuiz('vocab')">Start sprint</button></div>
+ </div>
+ <div class="card hidden" id="quiz-card"><div class="between"><span class="eyebrow" id="quiz-mode">MIXED QUIZ</span><span class="pill" id="quiz-progress">1 / 8</span></div><div class="progress"><div id="quiz-bar"></div></div><h2 id="quiz-question" style="margin-top:18px">Question</h2><div id="quiz-answers"></div><div id="quiz-feedback" class="feedback hidden"></div><button class="btn" id="quiz-next" onclick="nextQuizQuestion()" disabled>Next question →</button></div>
+</section>
+
+<section class="page" id="page-conversations">
+ <div class="eyebrow">SPEAKING PRACTICE, WITHOUT A MICROPHONE</div><h1>Conversation Lab</h1><p class="muted">Read and choose what you would say. This is guided practice, not an AI chat.</p>
+ <div class="card" id="conv-setup">
+  <h2>Choose your situation</h2><div class="grid">
+   <div class="span-6"><label>Difficulty</label><select id="conv-level"><option>A1 — Beginner</option><option>A2 — Elementary</option><option>B1 — Intermediate</option><option>B2 — Upper intermediate</option></select></div>
+   <div class="span-6"><label>Situation</label><select id="conv-topic"><option value="cafe">☕ At a café</option><option value="meet">👋 Meeting someone</option><option value="train">🚆 At the train station</option><option value="shop">🛍️ Shopping</option><option value="school">🏫 At school</option><option value="hotel">🏨 At a hotel</option></select></div>
+  </div><button class="btn" onclick="beginConversation()">Start conversation →</button>
+ </div>
+ <div class="card hidden" id="conv-play"><div class="between"><span class="eyebrow" id="conv-title">AT A CAFÉ</span><span class="pill" id="conv-step">SCENE 1</span></div><div class="chat" id="conv-chat"></div><h3 id="conv-prompt"></h3><div id="conv-options"></div><div class="feedback hidden" id="conv-feedback"></div><button class="btn hidden" id="conv-continue" onclick="continueConversation()">Continue →</button><button class="btn ghost" onclick="resetConversation()">End practice</button></div>
+</section>
+
+<section class="page" id="page-grammar">
+ <div class="eyebrow">MAKE SENSE OF GERMAN</div><h1>Grammar Academy</h1><p class="muted">Clear explanations, examples, and practice.</p>
+ <div class="grid">
+  <div class="card span-4"><span class="pill">A1</span><h3 style="margin-top:12px">Articles & gender</h3><p class="muted small">der, die, das and noun gender.</p><button class="btn secondary" onclick="openLesson('articles')">Open lesson</button></div>
+  <div class="card span-4"><span class="pill">A1</span><h3 style="margin-top:12px">Present tense</h3><p class="muted small">Conjugate regular verbs and sein/haben.</p><button class="btn secondary" onclick="openLesson('present')">Open lesson</button></div>
+  <div class="card span-4"><span class="pill">A2</span><h3 style="margin-top:12px">Word order</h3><p class="muted small">Main clauses and the verb in position two.</p><button class="btn secondary" onclick="openLesson('order')">Open lesson</button></div>
+  <div class="card span-4"><span class="pill">A2</span><h3 style="margin-top:12px">Perfect tense</h3><p class="muted small">Talk about things that happened.</p><button class="btn secondary" onclick="openLesson('perfect')">Open lesson</button></div>
+  <div class="card span-4"><span class="pill">A2–B1</span><h3 style="margin-top:12px">Cases</h3><p class="muted small">Nominative, accusative, and dative basics.</p><button class="btn secondary" onclick="openLesson('cases')">Open lesson</button></div>
+  <div class="card span-4"><span class="pill">B1</span><h3 style="margin-top:12px">Subordinate clauses</h3><p class="muted small">weil, dass, wenn, and verb-final order.</p><button class="btn secondary" onclick="openLesson('clauses')">Open lesson</button></div>
+ </div>
+ <div class="card hidden" id="lesson-view"><div class="between"><span class="eyebrow">GRAMMAR LESSON</span><button class="btn ghost" onclick="closeLesson()">Close</button></div><h2 id="lesson-title"></h2><div id="lesson-body"></div><hr><h3>Quick check</h3><p id="lesson-question"></p><div id="lesson-options"></div><div class="feedback hidden" id="lesson-feedback"></div></div>
+</section>
+
+<section class="page" id="page-listening">
+ <div class="eyebrow">TRAIN YOUR EAR</div><h1>Listening Room</h1><p class="muted">Listen to German sentences using your browser's speech voice, then answer a question.</p>
+ <div class="card">
+  <div class="between"><span class="pill">A1–A2</span><span class="pill" id="listen-count">LISTENING PRACTICE</span></div>
+  <h2 id="listen-title">At the train station</h2><p class="muted">Press play, listen carefully, and replay as often as you need.</p>
+  <div class="row"><button class="btn" onclick="speakListening()">▶ Play German</button><button class="btn secondary" onclick="stopSpeaking()">■ Stop</button><button class="btn secondary" onclick="showListenText()">Show transcript</button></div>
+  <div class="feedback hidden" id="listen-transcript"></div><hr><h3 id="listen-question"></h3><div id="listen-options"></div><div class="feedback hidden" id="listen-feedback"></div><button class="btn secondary" onclick="nextListening()">Next listening →</button>
+ </div>
+ <p class="muted small">Speech quality and available German voices depend on your computer and browser. If no German voice is installed, the browser may use a different voice.</p>
+</section>
+
+<section class="page" id="page-reading">
+ <div class="eyebrow">READ FOR MEANING</div><h1>Reading Corner</h1><p class="muted">Short texts with vocabulary support and comprehension questions.</p>
+ <div class="card"><div class="between"><span class="pill" id="story-level">A1 · BEGINNER</span><select id="story-select" style="width:auto" onchange="loadStory()"><option value="0">Ein Tag in Berlin</option><option value="1">Ein Wochenende in Wien</option><option value="2">Ein neuer Anfang</option></select></div><h2 id="story-title">Ein Tag in Berlin</h2><p id="story-text" style="font-size:16px;line-height:1.9"></p><h3>Useful words</h3><div id="story-words" class="list"></div><hr><h3 id="story-question"></h3><div id="story-options"></div><div class="feedback hidden" id="story-feedback"></div></div>
+</section>
+
+<section class="page" id="page-typing">
+ <div class="eyebrow">ACCURACY & RECALL</div><h1>Typing Sprint</h1><p class="muted">Type the German sentence exactly as shown. Take your time.</p>
+ <div class="card"><div class="between"><span class="pill">SENTENCE PRACTICE</span><span class="pill" id="typing-number">1 / 8</span></div><div class="word" id="typing-target" style="font-size:clamp(23px,4vw,34px)">Ich lerne Deutsch.</div><label for="typing-input">Your answer</label><input id="typing-input" autocomplete="off" placeholder="Type the sentence here..."><div class="row"><button class="btn" onclick="checkTyping()">Check answer</button><button class="btn secondary" onclick="nextTyping()">Skip →</button></div><div class="feedback hidden" id="typing-feedback"></div></div>
+</section>
+
+
+
+<section class="page" id="page-progress">
+ <div class="eyebrow">SEE HOW FAR YOU'VE COME</div><h1>Your Progress</h1><p class="muted">Your learning activity is saved on this device.</p>
+ <div class="grid">
+  <div class="card span-3"><div class="stat-label">TOTAL XP</div><div class="stat" id="p-xp">0</div></div>
+  <div class="card span-3"><div class="stat-label">WORDS MASTERED</div><div class="stat" id="p-words">0</div></div>
+  <div class="card span-3"><div class="stat-label">ACTIVITIES</div><div class="stat" id="p-activities">0</div></div>
+  <div class="card span-3"><div class="stat-label">STREAK</div><div class="stat" id="p-streak">0</div></div>
+ </div>
+ <div class="grid"><div class="card span-7"><h2>Last seven days</h2><div class="bar-chart" id="week-chart"></div></div><div class="card span-5"><h2>Learning overview</h2><div class="between"><span class="muted small">Quiz accuracy</span><b id="p-accuracy">—</b></div><div class="progress"><div id="accuracy-bar"></div></div><p class="muted small" id="p-review">Vocabulary reviews: 0</p></div></div>
+ <div class="card"><h2>Achievements</h2><div class="badge-grid" id="badge-grid"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p class="muted">Adjust DeutschSprint to your learning style.</p>
+ <div class="grid">
+  <div class="card span-6"><h2>Profile</h2><label>Display name</label><input id="set-name" placeholder="Your name"><label>Current German level</label><select id="set-level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select><label>Daily XP goal</label><select id="set-goal"><option value="25">25 XP</option><option value="50">50 XP</option><option value="75">75 XP</option><option value="100">100 XP</option></select><button class="btn" onclick="saveSettings()">Save settings</button></div>
+  <div class="card span-6"><h2>Appearance</h2><p class="muted small">Choose the theme that feels easiest to read.</p><button class="btn secondary" onclick="toggleTheme()">Switch light / dark theme</button><hr><h2>Data & privacy</h2><p class="muted small">Your progress is stored only in this browser on this device. It is not uploaded to a server. Export a backup before clearing browser data.</p><div class="row"><button class="btn secondary" onclick="exportData()">Export backup</button><label class="btn secondary" style="display:inline-block;margin:0">Import backup<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div><hr><button class="btn danger" onclick="resetAll()">Reset all progress</button></div>
+ </div>
+</section>
+<footer>DeutschSprint is free to use. Your progress is saved on this device in this browser; it is not synced between devices. No account or payment is required.</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STORE="deutschsprint_4_data";
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({xp:0,activities:0,words:{},reviews:0,streak:0,lastDay:"",daily:{},goal:50,level:"A1",name:"",theme:"dark",quizCorrect:0,quizTotal:0,completed:{},history:{}});
+let state;
+try{state={...fresh(),...JSON.parse(localStorage.getItem(STORE)||"{}")};}catch(e){state=fresh();}
+state.words=state.words||{};state.daily=state.daily||{};state.completed=state.completed||{};state.history=state.history||{};
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){toast("Could not save. Your browser storage may be full.");}renderStats();}
+function toast(msg){let t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2400);}
+function award(points,activity="practice"){
+ const d=today();state.xp+=points;state.activities++;
+ state.daily[d]=(state.daily[d]||0)+points;state.history[d]=(state.history[d]||0)+1;
+ if(state.lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toISOString().slice(0,10);state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=d;}
+ save();toast("+"+points+" XP earned!");
+}
+function navigate(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name).classList.add("active");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="progress")renderProgress();
+ if(name==="vocabulary")renderVocab();
+ if(name==="reading")loadStory();
+ if(name==="listening")renderListening();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+function renderStats(){
+ const d=today(),daily=state.daily[d]||0;
+ $("stat-xp").textContent=state.xp;$("stat-words").textContent=Object.values(state.words).filter(w=>w.mastered).length;
+ $("stat-activities").textContent=state.activities;$("stat-streak").textContent=state.streak;
+ $("level-pill").textContent=state.level+" LEARNER";
+ $("goal-count").textContent=daily+" / "+state.goal+" XP";
+ $("goal-progress").style.width=Math.min(100,daily/state.goal*100)+"%";
+ $("goal-message").textContent=daily>=state.goal?"Daily target reached. Schön gemacht!":"You need "+Math.max(0,state.goal-daily)+" more XP to reach today's target.";
+ $("greeting").textContent=state.name?"WILLKOMMEN, "+state.name.toUpperCase():"GUTEN TAG";
+ $("p-xp").textContent=state.xp;$("p-words").textContent=Object.values(state.words).filter(w=>w.mastered).length;
+ $("p-activities").textContent=state.activities;$("p-streak").textContent=state.streak;
+ $("set-name").value=state.name;$("set-level").value=state.level;$("set-goal").value=state.goal;
+ document.body.classList.toggle("light",state.theme==="light");
+}
+const vocab=[
+ ["die Gelegenheit","opportunity","Das ist eine gute Gelegenheit, Deutsch zu sprechen.","everyday"],
+ ["sich entscheiden","to decide","Ich muss mich heute entscheiden.","everyday"],
+ ["die Erfahrung","experience","Das war eine interessante Erfahrung.","everyday"],
+ ["wahrscheinlich","probably","Wahrscheinlich kommt er später.","everyday"],
+ ["trotzdem","nevertheless / still","Es regnet, aber ich gehe trotzdem raus.","everyday"],
+ ["die Umgebung","surroundings","Die Umgebung hier ist sehr schön.","everyday"],
+ ["der Fahrplan","timetable","Ich schaue auf den Fahrplan.","travel"],
+ ["die Verspätung","delay","Der Zug hat zehn Minuten Verspätung.","travel"],
+ ["umsteigen","to change trains","Wir müssen in Köln umsteigen.","travel"],
+ ["die Fahrkarte","ticket","Ich brauche eine Fahrkarte nach Berlin.","travel"],
+ ["der Bahnsteig","platform","Der Zug fährt von Bahnsteig vier.","travel"],
+ ["die Unterkunft","accommodation","Unsere Unterkunft liegt im Zentrum.","travel"],
+ ["die Hausaufgabe","homework","Ich mache meine Hausaufgaben am Abend.","school"],
+ ["die Prüfung","exam","Nächste Woche habe ich eine Prüfung.","school"],
+ ["sich vorbereiten","to prepare","Ich bereite mich auf den Test vor.","school"],
+ ["die Möglichkeit","possibility","Gibt es eine andere Möglichkeit?","school"],
+ ["enttäuscht","disappointed","Sie ist ein bisschen enttäuscht.","feelings"],
+ ["sich freuen","to be happy / look forward to","Ich freue mich auf die Ferien.","feelings"],
+ ["neugierig","curious","Ich bin neugierig auf das Ergebnis.","feelings"],
+ ["die Sorge","worry","Mach dir keine Sorgen.","feelings"]
+];
+let vocabFilter="all",vocabDeck=[],vocabIndex=0,vocabRevealed=false;
+function dueWords(){let now=Date.now();return vocab.filter(v=>{let w=state.words[v[0]];return !w||!w.next||w.next<=now;});}
+function setVocabFilter(f){if(f!=="all"&&f!=="everyday"&&!requirePlan("plus","This vocabulary topic"))return;vocabFilter=f;vocabDeck=getDeck();vocabIndex=0;renderVocab();$("filter-note").textContent=f==="all"?"The deck includes words from all topics.":"Showing the "+f+" topic.";}
+function getDeck(){return vocab.filter(v=>vocabFilter==="all"||v[3]===vocabFilter).sort((a,b)=>{let wa=state.words[a[0]],wb=state.words[b[0]];return (wa?.next||0)-(wb?.next||0);});}
+function renderVocab(){
+ vocabDeck=getDeck();if(!vocabDeck.length)return;
+ vocabIndex=Math.min(vocabIndex,vocabDeck.length-1);let v=vocabDeck[vocabIndex];vocabRevealed=false;
+ $("vocab-word").textContent=v[0];$("vocab-meaning").textContent=v[1];$("vocab-example").textContent=v[2];
+ $("vocab-category").textContent=v[3].toUpperCase()+" GERMAN";$("vocab-position").textContent="CARD "+(vocabIndex+1)+" / "+vocabDeck.length;
+ $("vocab-pron").textContent="Learn the noun together with its article, where applicable.";
+ $("vocab-answer").classList.add("hidden");
+ $("vocab-actions").innerHTML='<button class="btn" onclick="revealVocab()">Show meaning</button><button class="btn secondary" onclick="shuffleVocab()">Shuffle deck</button>';
+ $("due-pill").textContent=dueWords().length+" DUE";$("total-vocab").textContent=vocab.length;
+ let mastered=Object.values(state.words).filter(w=>w.mastered).length;
+ $("mastered-count").textContent=mastered;$("mastered-bar").style.width=mastered/vocab.length*100+"%";
+ $("review-note").textContent=dueWords().length+" words ready for review.";
+}
+function revealVocab(){if(vocabRevealed)return;vocabRevealed=true;$("vocab-answer").classList.remove("hidden");$("vocab-actions").innerHTML='<button class="btn secondary" onclick="rateVocab(0)">Again</button><button class="btn secondary" onclick="rateVocab(1)">Hard</button><button class="btn" onclick="rateVocab(2)">Got it</button>';}
+function rateVocab(r){
+ let v=vocabDeck[vocabIndex],old=state.words[v[0]]||{interval:0,mastered:false};
+ let days=r===0?0:r===1?1:old.interval===0?2:Math.min(30,old.interval*2);
+ state.words[v[0]]={interval:days,next:Date.now()+days*86400000,mastered:r===2&&days>=2||old.mastered&&r===2};
+ state.reviews++;if(r===2)award(5,"vocabulary");else save();
+ vocabIndex=(vocabIndex+1)%vocabDeck.length;renderVocab();
+}
+function shuffleVocab(){vocabDeck.sort(()=>Math.random()-.5);vocabIndex=0;renderVocab();}
+const quizBank=[
+ ["What does „trotzdem“ mean?",["therefore","nevertheless","because"],1,"vocab"],
+ ["Choose the correct article: ___ Mädchen.",["der","die","das"],2,"grammar"],
+ ["How do you say “I am looking forward to it”?",["Ich freue mich darauf.","Ich habe darauf.","Ich bin darauf."],0,"vocab"],
+ ["Which sentence has correct word order?",["Heute ich lerne Deutsch.","Heute lerne ich Deutsch.","Heute Deutsch ich lerne."],1,"grammar"],
+ ["What does „der Fahrplan“ mean?",["timetable","platform","ticket"],0,"vocab"],
+ ["Complete: Ich ___ gestern nach Hause gegangen.",["bin","habe","werde"],0,"grammar"],
+ ["„Ich lerne Deutsch, weil ...“ — where does the conjugated verb go?",["position two","at the end","first"],1,"grammar"],
+ ["What is the plural of „das Buch“?",["die Buche","die Bücher","die Buchs"],1,"grammar"],
+ ["Choose the right phrase for asking politely.",["Gib mir Wasser.","Ich will Wasser.","Ich hätte gern Wasser, bitte."],2,"vocab"],
+ ["What does „die Verspätung“ mean?",["departure","delay","arrival"],1,"vocab"]
+];
+let quizList=[],quizAt=0,quizScore=0,quizDone=false,quizMode="mixed";
+function startQuiz(mode){
+ quizMode=mode;quizList=quizBank.filter(q=>mode==="mixed"||q[3]==="vocab").sort(()=>Math.random()-.5).slice(0,8);
+ quizAt=0;quizScore=0;quizDone=false;$("quiz-card").classList.remove("hidden");$("quiz-mode").textContent=mode==="mixed"?"MIXED QUIZ":"VOCABULARY SPRINT";renderQuiz();$("quiz-card").scrollIntoView({behavior:"smooth"});
+}
+function renderQuiz(){
+ let q=quizList[quizAt];$("quiz-progress").textContent=(quizAt+1)+" / "+quizList.length;$("quiz-bar").style.width=quizAt/quizList.length*100+"%";
+ $("quiz-question").textContent=q[0];$("quiz-feedback").classList.add("hidden");$("quiz-next").disabled=true;$("quiz-next").textContent=quizAt===quizList.length-1?"See results":"Next question →";$("quiz-answers").innerHTML="";
+ q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=a;b.onclick=()=>answerQuiz(i);$("quiz-answers").appendChild(b);});
+}
+function answerQuiz(i){
+ if(quizDone)return;quizDone=true;let q=quizList[quizAt],correct=i===q[2];
+ $("quiz-answers").querySelectorAll("button").forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("correct");if(n===i&&!correct)b.classList.add("wrong");});
+ $("quiz-feedback").classList.remove("hidden");$("quiz-feedback").className="feedback "+(correct?"good":"bad");
+ $("quiz-feedback").textContent=correct?"Richtig! Correct answer.":"Not quite. Correct answer: "+q[1][q[2]]+".";
+ state.quizTotal++;if(correct){quizScore++;state.quizCorrect++;}save();$("quiz-next").disabled=false;
+}
+function nextQuizQuestion(){
+ if(!quizDone)return;quizAt++;quizDone=false;
+ if(quizAt>=quizList.length){$("quiz-question").textContent="Quiz complete!";$("quiz-answers").innerHTML="";$("quiz-feedback").className="feedback good";$("quiz-feedback").textContent="You scored "+quizScore+" out of "+quizList.length+".";award(quizScore*5+5,"quiz");$("quiz-next").disabled=true;$("quiz-next").textContent="Finished";$("quiz-bar").style.width="100%";return;}
+ renderQuiz();
+}
+const convos={
+ cafe:{title:"At a café",steps:[
+ ["Guten Tag! Was möchten Sie bestellen?",[["Ich hätte gern einen Kaffee, bitte.",1,"Sehr gern. Möchten Sie auch etwas essen?"],["Ich bin ein Kaffee.",0,"Try a polite ordering phrase: „Ich hätte gern ...“"],["Wo ist der Bahnhof?",0,"That's a useful question, but you're at a café."]]],
+ ["Möchten Sie auch etwas essen?",[["Ja, ein Stück Apfelkuchen, bitte.",1,"Sehr gute Wahl! Sonst noch etwas?"],["Ich komme aus Ohio.",0,"Tell the server whether you'd like something to eat."]]],
+ ["Das macht zusammen sechs Euro. Bar oder mit Karte?",[["Mit Karte, bitte.",1,"Vielen Dank! Einen schönen Tag noch."],["Ich lerne seit drei Jahren Deutsch.",0,"Now choose how you want to pay."]]]
+ ]},
+ meet:{title:"Meeting someone",steps:[
+ ["Hallo! Ich bin Lena. Wie heißt du?",[["Ich heiße Alex. Freut mich!",1,"Freut mich auch! Woher kommst du?"],["Ich habe einen Hund.",0,"First introduce yourself with your name."]]],
+ ["Woher kommst du?",[["Ich komme aus den USA.",1,"Oh, interessant! Lernst du schon lange Deutsch?"],["Ich bin müde.",0,"Tell Lena where you come from."]]],
+ ["Warum lernst du Deutsch?",[["Ich interessiere mich für die Sprache und die Kultur.",1,"Das ist ein guter Grund! Viel Erfolg beim Lernen."],["Der Zug ist pünktlich.",0,"Explain why German interests you."]]]
+ ]},
+ train:{title:"At the train station",steps:[
+ ["Entschuldigung, wohin möchten Sie fahren?",[["Ich möchte nach München fahren.",1,"Gern. Wann möchten Sie reisen?"],["Ich hätte gern einen Tee.",0,"Tell the employee your destination."]]],
+ ["Möchten Sie heute oder morgen fahren?",[["Morgen früh, wenn möglich.",1,"In Ordnung. Eine einfache Fahrt oder Hin- und Rückfahrt?"],["Ich wohne in Berlin.",0,"Choose when you want to travel."]]],
+ ["Eine einfache Fahrt kostet 35 Euro.",[["Gut, dann nehme ich eine Fahrkarte.",1,"Natürlich. Gute Reise!"],["Das Wetter ist schön.",0,"Respond to the ticket offer."]]]
+ ]},
+ shop:{title:"Shopping",steps:[
+ ["Guten Tag! Kann ich Ihnen helfen?",[["Ja, ich suche eine Jacke.",1,"Welche Größe brauchen Sie?"],["Ich fahre gern Fahrrad.",0,"Tell the shop assistant what you're looking for."]]],
+ ["Welche Größe brauchen Sie?",[["Haben Sie Größe M?",1,"Ja, ich schaue kurz nach."],["Ich bin gestern gekommen.",0,"Ask for a clothing size."]]],
+ ["Möchten Sie die Jacke anprobieren?",[["Ja, gerne. Wo ist die Umkleidekabine?",1,"Dort hinten links. Viel Erfolg!"],["Ich habe Hunger.",0,"Answer whether you'd like to try it on."]]]
+ ]},
+ school:{title:"At school",steps:[
+ ["Hast du die Aufgabe verstanden?",[["Nicht ganz. Kannst du sie mir erklären?",1,"Klar! Wir können sie zusammen anschauen."],["Ich hätte gern einen Kaffee.",0,"Ask for help understanding the assignment."]]],
+ ["Wann möchtest du lernen?",[["Wie wäre es morgen nach der Schule?",1,"Das passt mir gut."],["Der Bahnhof ist groß.",0,"Suggest a time to study."]]],
+ ["Super. Was sollen wir zuerst wiederholen?",[["Lass uns zuerst die Grammatik wiederholen.",1,"Gute Idee! Bis morgen."],["Ich komme aus Österreich.",0,"Suggest a school subject to review."]]]
+ ]},
+ hotel:{title:"At a hotel",steps:[
+ ["Guten Abend. Haben Sie eine Reservierung?",[["Ja, auf den Namen Müller.",1,"Vielen Dank. Für wie viele Nächte?"],["Ich möchte ein Brot.",0,"Tell the receptionist you have a reservation."]]],
+ ["Für wie viele Nächte bleiben Sie?",[["Für drei Nächte.",1,"Alles klar. Hier ist Ihr Schlüssel."],["Ich spiele Tennis.",0,"Say how long you'll stay."]]],
+ ["Das Frühstück ist von sieben bis zehn Uhr.",[["Vielen Dank. Wo ist der Aufzug?",1,"Gleich dort vorne. Schönen Aufenthalt!"],["Ich lerne Deutsch.",0,"Ask for useful information about the hotel."]]]
+ ]}
+};
+let activeConv=null,convAt=0,convCanContinue=false;
+function beginConversation(){
+ const topic=$("conv-topic").value;
+ if(["train","shop","school"].includes(topic)&&!requirePlan("plus","This conversation scenario"))return;
+ if(topic==="hotel"&&!requirePlan("maximum","This conversation scenario"))return;
+ activeConv=convos[topic];convAt=0;$("conv-setup").classList.add("hidden");$("conv-play").classList.remove("hidden");
+ $("conv-title").textContent=activeConv.title.toUpperCase();$("conv-chat").innerHTML="";renderConvStep();
+}
+function addBubble(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("conv-chat").appendChild(d);}
+function renderConvStep(){
+ let s=activeConv.steps[convAt];$("conv-step").textContent="SCENE "+(convAt+1)+" / "+activeConv.steps.length;
+ addBubble(s[0],"them");$("conv-prompt").textContent="What would you say?";
+ $("conv-options").innerHTML="";$("conv-feedback").classList.add("hidden");$("conv-continue").classList.add("hidden");convCanContinue=false;
+ s[1].forEach((c,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=c[0];b.onclick=()=>chooseConv(i);$("conv-options").appendChild(b);});
+}
+function chooseConv(i){
+ if(convCanContinue)return;let c=activeConv.steps[convAt][1][i];addBubble(c[0],"me");
+ $("conv-options").querySelectorAll("button").forEach(b=>b.disabled=true);
+ $("conv-feedback").classList.remove("hidden");$("conv-feedback").className="feedback "+(c[1]?"good":"bad");
+ $("conv-feedback").textContent=(c[1]?"Good response! ":"Try again next time. ")+c[2];
+ if(c[1])award(8,"conversation");
+ convCanContinue=true;$("conv-continue").classList.remove("hidden");
+}
+function continueConversation(){
+ if(!convCanContinue)return;convAt++;
+ if(convAt>=activeConv.steps.length){$("conv-prompt").textContent="Conversation complete! Gut gemacht!";$("conv-options").innerHTML="";$("conv-continue").classList.add("hidden");$("conv-feedback").className="feedback good";$("conv-feedback").textContent="You finished "+activeConv.title+". Try another situation when you're ready.";award(10,"conversation-complete");}
+ else renderConvStep();
+}
+function resetConversation(){$("conv-play").classList.add("hidden");$("conv-setup").classList.remove("hidden");activeConv=null;}
+const lessons={
+ articles:{title:"German articles: der, die, das",body:"German nouns have grammatical gender. Masculine nouns use <b>der</b>, feminine nouns use <b>die</b>, and neuter nouns use <b>das</b> in the nominative. Learn the article together with every noun. Gender is not always predictable from meaning.",examples:["der Tisch — the table","die Lampe — the lamp","das Fenster — the window"],q:"Which article belongs to „Fenster“?",a:["der","die","das"],correct:2,why:"Das Fenster is neuter."},
+ present:{title:"The present tense",body:"German verbs change their endings depending on the subject. For many regular verbs, remove <b>-en</b> and add the appropriate ending. Example: lernen → ich lerne, du lernst, er lernt.",examples:["ich lerne — I learn","du lernst — you learn","wir lernen — we learn"],q:"Complete: Du ___ Deutsch.",a:["lerne","lernst","lernen"],correct:1,why:"Du takes the -st ending: du lernst."},
+ order:{title:"The verb in position two",body:"In a normal German main clause, the conjugated verb is usually in the second position. If a time phrase comes first, the subject moves after the verb.",examples:["Ich fahre heute nach Berlin.","Heute fahre ich nach Berlin.","Morgen lernt sie Deutsch."],q:"Choose the correct sentence.",a:["Morgen ich fahre nach Hause.","Morgen fahre ich nach Hause.","Morgen nach Hause ich fahre."],correct:1,why:"Morgen is first, fahre is second, and ich follows the verb."},
+ perfect:{title:"The perfect tense",body:"The spoken past is often formed with <b>haben</b> or <b>sein</b> plus a past participle. Many movement or change-of-state verbs use sein; many others use haben.",examples:["Ich habe gelernt. — I learned.","Ich bin gefahren. — I travelled/went.","Wir haben gespielt. — We played."],q:"Complete: Ich ___ nach Hause gegangen.",a:["habe","bin","werde"],correct:1,why:"Gehen uses sein in the perfect tense: ich bin gegangen."},
+ cases:{title:"The German cases",body:"Cases show the role of a noun in a sentence. The nominative is commonly the subject; the accusative often marks the direct object; the dative is used for many indirect objects and after certain prepositions.",examples:["Der Mann sieht den Hund. — accusative","Ich helfe dem Mann. — dative","Das Buch liegt auf dem Tisch. — dative location"],q:"Choose the correct phrase: Ich sehe ___ Mann.",a:["der","den","dem"],correct:1,why:"Sehen takes a direct object here, so the masculine article is den."},
+ clauses:{title:"Subordinate clauses",body:"Words such as <b>weil</b>, <b>dass</b>, and <b>wenn</b> introduce subordinate clauses. The conjugated verb moves to the end of that clause.",examples:["Ich lerne, weil ich Deutsch mag.","Sie sagt, dass sie heute kommt.","Wenn ich Zeit habe, lese ich."],q:"Complete: Ich bleibe zu Hause, weil ich müde ___.",a:["bin","ist","habe"],correct:0,why:"The conjugated verb goes at the end: weil ich müde bin."}
+};
+function openLesson(id){
+ if(["perfect","cases"].includes(id)&&!requirePlan("plus","This grammar lesson"))return;
+ if(id==="clauses"&&!requirePlan("maximum","This grammar lesson"))return;
+ let l=lessons[id];$("lesson-view").classList.remove("hidden");$("lesson-title").textContent=l.title;
+ $("lesson-body").innerHTML="<p>"+l.body+"</p><div class='list'>"+l.examples.map(x=>"<div class='list-item'>"+x+"</div>").join("")+"</div>";
+ $("lesson-question").textContent=l.q;$("lesson-options").innerHTML="";$("lesson-feedback").classList.add("hidden");
+ l.a.forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=a;b.onclick=()=>{if(b.dataset.done)return;document.querySelectorAll("#lesson-options button").forEach(x=>x.dataset.done="1");$("lesson-feedback").classList.remove("hidden");$("lesson-feedback").className="feedback "+(i===l.correct?"good":"bad");$("lesson-feedback").textContent=(i===l.correct?"Correct! ":"Not quite. ")+l.why;if(i===l.correct)award(10,"grammar");};$("lesson-options").appendChild(b);});
+ $("lesson-view").scrollIntoView({behavior:"smooth"});
+}
+function closeLesson(){$("lesson-view").classList.add("hidden");}
+const listening=[
+ {title:"At the train station",text:"Der Zug nach Hamburg fährt heute um neun Uhr dreißig von Gleis fünf ab.",q:"From which platform does the train leave?",a:["Platform three","Platform five","Platform nine"],correct:1},
+ {title:"Making plans",text:"Am Samstag möchte ich meine Freundin besuchen. Wir gehen vielleicht zusammen ins Kino.",q:"What might they do together?",a:["Go to the cinema","Go shopping","Play football"],correct:0},
+ {title:"A normal morning",text:"Ich stehe um sieben Uhr auf. Danach frühstücke ich und fahre mit dem Bus zur Schule.",q:"How does the speaker get to school?",a:["By train","By bicycle","By bus"],correct:2},
+ {title:"At the bakery",text:"Guten Morgen. Ich hätte gern zwei Brötchen und ein Croissant, bitte.",q:"What does the person order?",a:["Two rolls and a croissant","A cake and coffee","Three rolls"],correct:0}
+];
+let listenAt=0,listenAnswered=false;
+function renderListening(){
+ let l=listening[listenAt%listening.length];listenAnswered=false;$("listen-title").textContent=l.title;$("listen-count").textContent="TRACK "+(listenAt+1);
+ $("listen-question").textContent=l.q;$("listen-transcript").classList.add("hidden");$("listen-feedback").classList.add("hidden");$("listen-options").innerHTML="";
+ l.a.forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=a;b.onclick=()=>answerListening(i);$("listen-options").appendChild(b);});
+}
+function speakListening(){
+ if(!("speechSynthesis" in window)){toast("Speech playback is not supported in this browser.");return;}
+ stopSpeaking();let u=new SpeechSynthesisUtterance(listening[listenAt%listening.length].text);u.lang="de-DE";u.rate=.86;
+ let voices=speechSynthesis.getVoices();let de=voices.find(v=>v.lang.toLowerCase().startsWith("de"));if(de)u.voice=de;speechSynthesis.speak(u);
+}
+function stopSpeaking(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+function showListenText(){$("listen-transcript").classList.remove("hidden");$("listen-transcript").textContent=listening[listenAt%listening.length].text;}
+function answerListening(i){
+ if(listenAnswered)return;listenAnswered=true;let l=listening[listenAt%listening.length],ok=i===l.correct;
+ $("listen-options").querySelectorAll("button").forEach((b,n)=>{b.disabled=true;if(n===l.correct)b.classList.add("correct");if(n===i&&!ok)b.classList.add("wrong");});
+ $("listen-feedback").classList.remove("hidden");$("listen-feedback").className="feedback "+(ok?"good":"bad");$("listen-feedback").textContent=ok?"Correct! Gut gehört. +10 XP":"Not quite. Try listening again and look for the key detail.";
+ if(ok)award(10,"listening");
+}
+function nextListening(){listenAt=(listenAt+1)%listening.length;stopSpeaking();renderListening();}
+const stories=[
+ {level:"A1 · BEGINNER",title:"Ein Tag in Berlin",text:"Max wohnt in Berlin. Jeden Morgen fährt er mit der U-Bahn zur Schule. Heute ist das Wetter schön. Nach dem Unterricht trifft er seinen Freund Jonas. Zusammen gehen sie in einen Park. Dort spielen sie Fußball und sprechen über ihre Ferien. Am Abend isst Max mit seiner Familie.",words:[["der Unterricht","class / lesson"],["zusammen","together"],["die Ferien","holidays"],["das Wetter","weather"]],q:"Wie fährt Max zur Schule?",a:["Mit dem Bus","Mit der U-Bahn","Mit dem Fahrrad"],correct:1},
+ {level:"A2 · ELEMENTARY",title:"Ein Wochenende in Wien",text:"Letztes Wochenende ist Mia nach Wien gefahren. Sie hat in einem kleinen Hotel übernachtet, das nicht weit vom Stadtzentrum entfernt war. Am Samstag hat sie ein Museum besucht und danach in einem Café eine Sachertorte probiert. Besonders beeindruckt war sie von den alten Gebäuden und den freundlichen Menschen.",words:[["übernachten","to stay overnight"],["entfernt","far away"],["beeindruckt","impressed"],["das Gebäude","building"]],q:"Was hat Mia am Samstag besucht?",a:["Ein Museum","Ein Konzert","Eine Schule"],correct:0},
+ {level:"B1 · INTERMEDIATE",title:"Ein neuer Anfang",text:"Als Leon vor einem Jahr in eine neue Stadt zog, kannte er dort niemanden. Anfangs fiel es ihm schwer, Kontakte zu knüpfen. Deshalb meldete er sich bei einem Sportverein an. Schon nach wenigen Wochen hatte er neue Freunde gefunden. Rückblickend sagt er, dass es sich gelohnt hat, seine Komfortzone zu verlassen.",words:[["anfangs","at first"],["Kontakte knüpfen","to make connections"],["rückblickend","looking back"],["sich lohnen","to be worth it"]],q:"Warum meldete Leon sich bei einem Sportverein an?",a:["Er wollte neue Leute kennenlernen.","Er musste für die Schule lernen.","Er wollte umziehen."],correct:0}
+];
+function loadStory(){
+ let idx=Number($("story-select").value)||0;
+ if(idx===1&&!requirePlan("plus","This reading story")){$("story-select").value="0";idx=0;}
+ if(idx===2&&!requirePlan("maximum","This reading story")){$("story-select").value="0";idx=0;}
+ let s=stories[idx];$("story-level").textContent=s.level;$("story-title").textContent=s.title;$("story-text").textContent=s.text;$("story-question").textContent=s.q;
+ $("story-words").innerHTML="";s.words.forEach(w=>{let d=document.createElement("div");d.className="list-item";d.innerHTML="<b>"+w[0]+"</b><span class='muted small'>"+w[1]+"</span>";$("story-words").appendChild(d);});
+ $("story-options").innerHTML="";$("story-feedback").classList.add("hidden");
+ s.a.forEach((a,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=a;b.onclick=()=>answerStory(i);$("story-options").appendChild(b);});
+}
+function answerStory(i){
+ let idx=Number($("story-select").value)||0;let s=stories[idx],ok=i===s.correct;
+ $("story-options").querySelectorAll("button").forEach((b,n)=>{b.disabled=true;if(n===s.correct)b.classList.add("correct");if(n===i&&!ok)b.classList.add("wrong");});
+ $("story-feedback").classList.remove("hidden");$("story-feedback").className="feedback "+(ok?"good":"bad");$("story-feedback").textContent=ok?"Correct! You understood the text. +10 XP":"Not quite. Read the text once more and look for the relevant sentence.";
+ if(ok)award(10,"reading");
+}
+const typingSentences=["Ich lerne jeden Tag ein bisschen Deutsch.","Heute fahre ich mit dem Zug nach Berlin.","Könnten Sie mir bitte helfen?","Ich interessiere mich für deutsche Geschichte.","Wenn ich Zeit habe, lese ich ein Buch.","Am Wochenende treffe ich meine Freunde.","Ich freue mich schon auf die Ferien.","Obwohl es regnet, gehen wir spazieren."];
+let typingAt=0,typingDone=false;
+function renderTyping(){$("typing-target").textContent=typingSentences[typingAt];$("typing-number").textContent=(typingAt+1)+" / "+typingSentences.length;$("typing-input").value="";$("typing-feedback").classList.add("hidden");typingDone=false;}
+function checkTyping(){
+ if(typingDone)return;let answer=$("typing-input").value.trim(),target=typingSentences[typingAt];
+ if(answer===target){typingDone=true;$("typing-feedback").className="feedback good";$("typing-feedback").textContent="Perfect! Exact match. +10 XP";award(10,"typing");}
+ else{$("typing-feedback").className="feedback bad";$("typing-feedback").textContent="Not an exact match yet. Check capitalization, spelling, and punctuation. Keep trying!";}
+ $("typing-feedback").classList.remove("hidden");
+}
+function nextTyping(){typingAt=(typingAt+1)%typingSentences.length;renderTyping();}
+function renderProgress(){
+ $("p-accuracy").textContent=state.quizTotal?Math.round(state.quizCorrect/state.quizTotal*100)+"%":"—";
+ $("accuracy-bar").style.width=(state.quizTotal?state.quizCorrect/state.quizTotal*100:0)+"%";
+ $("p-review").textContent="Vocabulary reviews: "+state.reviews;
+ let chart=$("week-chart");chart.innerHTML="";
+ for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().slice(0,10),n=state.history[key]||0;let bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(4,Math.min(100,n*14))+"%";let label=document.createElement("span");label.textContent=d.toLocaleDateString(undefined,{weekday:"short"}).slice(0,2);bar.appendChild(label);chart.appendChild(bar);}
+ const badges=[["🌱","First steps",state.activities>=1],["⭐","50 XP",state.xp>=50],["🏅","250 XP",state.xp>=250],["📚","Word collector",Object.values(state.words).filter(w=>w.mastered).length>=5],["🔥","Three-day streak",state.streak>=3],["🎯","Quiz learner",state.quizTotal>=5],["💬","Conversation starter",(state.completed.conversation||0)>=1],["🧠","Review routine",state.reviews>=10]];
+ $("badge-grid").innerHTML="";badges.forEach(b=>{let d=document.createElement("div");d.className="badge-card"+(b[2]?"":" locked");d.innerHTML="<div style='font-size:24px'>"+b[0]+"</div><b>"+b[1]+"</b><span class='muted small'>"+(b[2]?"Unlocked":"Not unlocked yet")+"</span>";$("badge-grid").appendChild(d);});
+}
+function saveSettings(){state.name=$("set-name").value.trim();state.level=$("set-level").value;state.goal=Number($("set-goal").value);save();toast("Settings saved.");}
+function toggleTheme(){state.theme=state.theme==="dark"?"light":"dark";save();}
+function exportData(){
+ let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="deutschsprint-backup.json";a.click();URL.revokeObjectURL(url);toast("Backup exported.");
+}
+function importData(event){
+ let file=event.target.files[0];if(!file)return;let reader=new FileReader();
+ reader.onload=()=>{try{let parsed=JSON.parse(reader.result);if(typeof parsed!=="object"||parsed===null||typeof parsed.xp!=="number")throw Error();state={...fresh(),...parsed};save();toast("Backup imported.");}catch(e){toast("That backup file could not be read.");}};
+ reader.readAsText(file);event.target.value="";
+}
+function resetAll(){if(confirm("This will erase your DeutschSprint progress saved in this browser. Export a backup first if you want to keep it. Continue?")){state=fresh();save();renderVocab();renderProgress();toast("Progress reset.");}}
+function dailyChallenge(){
+ const tasks=["Complete a vocabulary review.","Finish a conversation scenario.","Answer a grammar question.","Complete a listening question.","Read a story and answer its question."];
+ let index=new Date().getDate()%tasks.length;$("daily-challenge").textContent=tasks[index];
+}
+
+
+function requirePlan(){return true;}
+
+function init(){
+ renderStats();renderVocab();renderQuiz();renderListening();loadStory();renderTyping();renderProgress();dailyChallenge();
+ if("speechSynthesis" in window)speechSynthesis.getVoices();
+}
+init();
+</script>
+</body>
+</html>
