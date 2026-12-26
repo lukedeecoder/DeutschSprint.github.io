@@ -113,11 +113,98 @@ footer{color:var(--muted);font-size:11px;margin-top:35px}
  .main{padding:20px 14px 45px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
  .topbar{align-items:flex-start}.bubble{max-width:95%}
 }
+
+/* Public landing page */
+.landing{min-height:100vh;background:radial-gradient(ellipse at 80% 10%,rgba(139,124,255,.18),transparent 38%),var(--bg);color:var(--text)}
+.landing-inner{width:min(1120px,calc(100% - 36px));margin:auto}
+.landing-nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.landing-logo{font-size:24px;font-weight:900;letter-spacing:-1px}.landing-logo span{color:var(--accent2)}
+.landing-links{display:flex;gap:22px;align-items:center}.landing-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:650}.landing-links a:hover{color:var(--text)}
+.landing-hero{padding:88px 0 74px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.landing-kicker{display:inline-flex;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:99px;color:var(--accent2);font-size:11px;font-weight:850;letter-spacing:1.4px}
+.landing-hero h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-2.8px;margin:20px 0}
+.landing-hero h1 span{color:var(--accent2)}
+.landing-lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:590px}
+.landing-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.landing-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:13px 19px;font-weight:800;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.landing-btn.primary{background:var(--accent);border-color:var(--accent);color:white}.landing-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.landing-note{font-size:12px;color:var(--muted);margin-top:15px}
+.landing-preview{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:12px;color:var(--muted)}
+.preview-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.preview-stat{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:13px}
+.preview-stat b{display:block;font-size:25px;margin-top:4px}
+.preview-line{height:8px;border-radius:20px;background:var(--panel3);margin-top:15px;overflow:hidden}.preview-line span{display:block;width:68%;height:100%;background:linear-gradient(90deg,var(--accent),var(--good))}
+.landing-section{padding:54px 0 65px;border-top:1px solid var(--line)}
+.landing-section h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;margin-bottom:10px}
+.landing-sub{color:var(--muted);max-width:650px;margin-bottom:27px}
+.landing-features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.landing-feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.landing-feature .emoji{font-size:25px}.landing-feature h3{margin-top:10px}.landing-feature p{font-size:13px;color:var(--muted);margin-bottom:0}
+.landing-about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.landing-about-card{padding:24px;border-radius:17px;background:var(--panel);border:1px solid var(--line)}
+.landing-footer{padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:760px){.landing-hero{grid-template-columns:1fr;padding:58px 0}.landing-preview{transform:none}.landing-features{grid-template-columns:repeat(2,1fr)}.landing-about{grid-template-columns:1fr}.landing-links{gap:12px}.landing-links a{font-size:12px}}
+@media(max-width:480px){.landing-links a:first-child{display:none}.landing-features{grid-template-columns:1fr}.landing-hero h1{letter-spacing:-1.8px}}
+
 </style>
 </head>
 <body>
+
+<div class="landing" id="welcome-screen">
+ <div class="landing-inner">
+  <header class="landing-nav">
+   <div class="landing-logo">Deutsch<span>Sprint</span></div>
+   <nav class="landing-links" aria-label="Main navigation">
+    <a href="#landing-features">Features</a><a href="#landing-about">About</a>
+    <button class="btn" onclick="enterApp()">Start learning →</button>
+   </nav>
+  </header>
+  <section class="landing-hero">
+   <div>
+    <span class="landing-kicker">FREE GERMAN LEARNING STUDIO</span>
+    <h1>Make German part of <span>every day.</span></h1>
+    <p class="landing-lead">Build confidence with vocabulary, quizzes, grammar, listening, reading and guided conversations — all together in one simple place.</p>
+    <div class="landing-actions">
+     <button class="landing-btn primary" onclick="enterApp()">Start learning for free →</button>
+     <a class="landing-btn" href="#landing-features">Explore the features</a>
+    </div>
+    <p class="landing-note">No subscription. No payment. Learn at your own pace.</p>
+   </div>
+   <div class="landing-preview" aria-label="Preview of the DeutschSprint learning dashboard">
+    <div class="preview-top"><b>DEUTSCHSPRINT · YOUR STUDIO</b><span class="pill good">FREE</span></div>
+    <div class="preview-statgrid">
+     <div class="preview-stat"><span class="stat-label">VOCABULARY</span><b>🧠</b><span class="small muted">Build your word bank</span></div>
+     <div class="preview-stat"><span class="stat-label">PRACTICE</span><b>⚡</b><span class="small muted">Quick daily challenges</span></div>
+     <div class="preview-stat"><span class="stat-label">LISTENING</span><b>🎧</b><span class="small muted">Train your ear</span></div>
+     <div class="preview-stat"><span class="stat-label">PROGRESS</span><b>✦</b><span class="small muted">Track your learning</span></div>
+    </div>
+    <div class="preview-line"><span></span></div>
+    <p class="muted small">A little German every day adds up. Jeden Tag ein bisschen.</p>
+   </div>
+  </section>
+  <section class="landing-section" id="landing-features">
+   <div class="eyebrow">ONE PLACE TO PRACTICE</div><h2>Everything you need to keep moving.</h2>
+   <p class="landing-sub">Switch between different kinds of practice whenever you want. All activities are included for everyone.</p>
+   <div class="landing-features">
+    <article class="landing-feature"><div class="emoji">🧠</div><h3>Smart Vocabulary</h3><p>Review useful German words with flashcards and spaced repetition.</p></article>
+    <article class="landing-feature"><div class="emoji">🎯</div><h3>Practice Arena</h3><p>Test what you know with mixed quizzes and quick vocabulary sprints.</p></article>
+    <article class="landing-feature"><div class="emoji">💬</div><h3>Conversation Lab</h3><p>Try everyday situations and choose how you would respond in German.</p></article>
+    <article class="landing-feature"><div class="emoji">📖</div><h3>Grammar Academy</h3><p>Understand important German structures through short lessons.</p></article>
+    <article class="landing-feature"><div class="emoji">🎧</div><h3>Listening Room</h3><p>Listen to German sentences and check how much you understood.</p></article>
+    <article class="landing-feature"><div class="emoji">📚</div><h3>Reading & Typing</h3><p>Read short texts and practise writing useful German sentences.</p></article>
+   </div>
+  </section>
+  <section class="landing-section landing-about" id="landing-about">
+   <div><div class="eyebrow">ABOUT DEUTSCHSPRINT</div><h2>Learn by doing, one small sprint at a time.</h2><p class="landing-sub">DeutschSprint is a free, independent German practice project made to bring different learning activities together. Whether you're just starting or building on what you already know, choose an activity and keep practising.</p><button class="btn" onclick="enterApp()">Explore DeutschSprint →</button></div>
+   <div class="landing-about-card"><h3>Made for consistent practice</h3><p class="muted">Set your own pace, try different activities, and watch your progress grow. Your progress is saved in your browser on the device you use.</p><p class="muted small">DeutschSprint is a learning aid, not a replacement for a teacher or a complete language course.</p></div>
+  </section>
+  <footer class="landing-footer"><span>© <span id="landing-year"></span> DeutschSprint · Free German practice</span><span>Jeden Tag ein bisschen.</span></footer>
+ </div>
+</div>
+
 <a class="skip-link" href="#main-content">Skip to learning activities</a>
-<div class="app">
+<div class="app hidden" id="learning-app">
 <aside class="sidebar">
  <div class="brand">Deutsch<span>Sprint</span><small>GERMAN LEARNING STUDIO</small></div>
  <div class="nav-wrap">
@@ -553,6 +640,8 @@ function dailyChallenge(){
 
 function requirePlan(){return true;}
 
+function enterApp(){document.getElementById("welcome-screen").classList.add("hidden");document.getElementById("learning-app").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+document.getElementById("landing-year").textContent=new Date().getFullYear();
 function init(){
  renderStats();renderVocab();renderQuiz();renderListening();loadStory();renderTyping();renderProgress();dailyChallenge();
  if("speechSynthesis" in window)speechSynthesis.getVoices();
